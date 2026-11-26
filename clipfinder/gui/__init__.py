@@ -1,0 +1,1 @@
+"""Qt desktop application for Clip Finder."""

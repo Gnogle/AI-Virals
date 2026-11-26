@@ -1,0 +1,1 @@
+"""Optional trend signal enrichment, loaded only for enabled trend runs."""

@@ -1,0 +1,1 @@
+"""Optional provider implementations for viewer signals."""

@@ -1,0 +1,1 @@
+"""Optional viewer-signal extraction and aggregate caching."""

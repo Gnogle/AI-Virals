@@ -1,0 +1,1 @@
+"""Optional video frame analysis utilities, imported only when enabled."""

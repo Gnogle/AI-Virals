@@ -1,0 +1,113 @@
+output_dir: output
+preset: default
+transcriber: local
+# Set preset: low_vram to apply its resource settings. Explicitly setting any
+# commented preset-controlled key below overrides that preset value.
+# whisper_model: large-v3
+transcription_model: whisper-1
+transcription_base_url: http://127.0.0.1:8000/v1
+google_transcription_timeout_sec: 300
+device: auto
+# compute_type: default
+vad_filter: true
+llm_provider: local
+llm_model: qwen2.5-14b-instruct
+llm_base_url: http://localhost:1234/v1
+llm_timeout_sec: 1800
+# llm_max_output_tokens: 32768
+llm_reasoning_effort: low
+local_llm:
+  server_context_tokens: null
+# top_n: 10
+min_len: 20
+max_len: 90
+# window_min: 10
+# overlap_sec: 90
+padding_sec: 0.5
+snapping:
+  min_padding_sec: 0.1
+  # Defaults to 2 * padding_sec + 2 seconds.
+  length_headroom_sec: null
+language: auto
+trends:
+  enabled: false
+  provider: wikipedia
+  geo: US
+  language: en
+  timeframe: 7d
+  # max_terms: 40
+  # max_candidates_for_trends: 30
+  # extraction_batch_size: 4
+  # excerpt_chars: 800
+  max_requests_per_run: 60
+  cache_ttl_hours: 24
+  negative_ttl_hours: 6
+  baseline_days: 90
+  min_request_interval_sec: 0.2
+  request_timeout_sec: 8
+  max_consecutive_failures: 3
+  user_agent: "ClipFinder/0.1 (contact: REPLACE_WITH_CONTACT)"
+  # Google Trends is unofficial. Analysis asks the configured LLM for a topic-specific anchor by default.
+  google_auto_anchor: true
+  # Used by direct trends-lookup and when AI anchor selection fails or is disabled.
+  google_anchor_term: "YouTube"
+  # YouTube key belongs in YOUTUBE_API_KEY or Settings' OS credential store, never here.
+  youtube_max_units_per_run: 40
+  youtube_max_units_per_day: 80
+  youtube_max_search_calls_per_day: 100
+  trend_weight: 0.15
+  trend_max_boost: 10
+  min_transcript_score_for_boost: 50
+  min_trend_relevance: 40
+  term_stoplist: []
+signals:
+  enabled: false
+  grid_sec: 1
+  max_total_boost: null
+  audio:
+    enabled: true
+    loudness: true
+    silence: true
+    speech_rate: true
+    baseline_window_sec: 300
+    dead_air_min_sec: 2.0
+    dead_air_percentile: 15
+    pause_gap_sec: 0.8
+    sound_events:
+      enabled: false
+      laughter_classes: [Laughter, Baby laughter, Belly laugh]
+      applause_cheer_classes: [Applause, Clapping, Cheering, Crowd]
+      low_threshold: 0.1
+      high_threshold: 0.5
+      smoothing_sec: 1.0
+  analysis:
+    prefilter_mode: reorder
+    prefilter_skip_fraction: 0.5
+    prompt_hints: true
+    scoring: legacy
+    signal_boost_weight: 0.15
+    signal_boost_cap: 5
+    min_transcript_score_for_signal_boost: 50
+    fusion_weights: {}
+  viewer:
+    enabled: true
+    heatmap: true
+    chat_replay: true
+    chat_log_path: null
+    keep_raw_chat: false
+    reaction_tokens: ["lol", "lmao", "kek", "pog", "omg", "haha"]
+    baseline_window_sec: 600
+visual_analysis:
+  enabled: false
+  mode: candidates
+  frame_interval_sec: 5
+  use_scene_detection: true
+  max_frames: 600
+  # frame_max_width: 768
+  # frames_per_request: 6
+  provider: local
+  model: ""
+  base_url: ""
+  video_quality_max_height: 480
+  candidate_padding_sec: 10
+  visual_weight: 0.3
